@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gavel - Платформа аукционов</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Подключение разбитых CSS файлов -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/3d-zone.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/app.css">
+
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ (Стеклянная панель) -->
+    <header class="header">
+        <div class="header__glass">
+            <a href="index.html" class="logo">
+                <img src="images/logo0.png" alt="Gavel" class="logo__img">
+                <span class="logo__text">Gavel</span>
+            </a>
+            
+            <div class="search js-auth-only">
+                <input type="text" class="search__input" placeholder="Поиск лотов, художников...">
+            </div>
+            
+            <div class="auth">
+                <a href="feed.html" class="auth__link js-auth-only">Лента</a>
+                <a href="favorites.html" class="auth__link js-auth-only">Избранное</a>
+                <a href="my-auctions.html" class="auth__link js-auth-only">Мои аукционы</a>
+                <a href="login.html" class="auth__link js-guest-only">Вход</a>
+                <a href="registration.html" class="auth__link auth__link--register js-guest-only">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        
+        <!-- ЛЕВАЯ ЧАСТЬ: Крупный текст -->
+        <div class="hero__content">
+            <h1 class="hero__title">Добро пожаловать<br>на Gavel</h1>
+            <p class="hero__subtitle">
+                Премиальная платформа для торговли искусством и антиквариатом.<br>
+                Безопасные сделки, проверенные лоты, мировые аукционные дома.
+            </p>
+        </div>
+        
+        <!-- ПРАВАЯ ЧАСТЬ: Зона для 3D модели -->
+        <div class="hero__3d-zone" id="model-zone">
+            <div id="canvas-container"></div>
+            
+            <!-- Оверлей с кнопкой (появляется при наведении на модель) -->
+            <div class="model-overlay" id="model-overlay">
+                <span class="overlay__tag">Актуальный лот</span>
+                <a href="feed.html" class="overlay__btn">Участвовать в лотах</a>
+            </div>
+        </div>
+
+    </section>
+
+    <main class="page-content">
+        <section class="section-block home-highlight">
+            <article class="hero-panel">
+                <h2>Платформа коллекционеров нового уровня</h2>
+                <p>Создавайте именные аукционы, продвигайте лоты через стиль профиля и прокачивайте SR как репутацию в экосистеме.</p>
+                <div class="hero-panel__chips">
+                    <span>SR-система</span>
+                    <span>Кастомизация</span>
+                    <span>Медийный статус</span>
+                </div>
+            </article>
+            <article class="hero-panel hero-panel--accent">
+                <h3>Что открывается быстрее всего</h3>
+                <ul class="panel-list">
+                    <li>Первые уровни SR — базовая персонализация профиля</li>
+                    <li>От 15 000 SR — продвинутый визуал и закрытые аукционы</li>
+                    <li>Медийный статус — доступ к уровню "Профи" без гринда</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Как устроена система SR</h2>
+                <p>Сквозная репутация, которая превращает активность в возможности кастомизации и доверие покупателей.</p>
+            </div>
+            <div class="blog-grid blog-grid--wide">
+                <article class="info-card">
+                    <h3>Покупки</h3>
+                    <p>1% от суммы успешной сделки идет в SR. Пример: покупка на 50 000 руб. дает +500 SR.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Продажи</h3>
+                    <p>За успешные продажи начисляется 3% от финальной ставки, чтобы стимулировать продавцов.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Участие в ставках</h3>
+                    <p>+10 SR за каждый аукцион, где сделана хотя бы одна ставка, даже если победы нет.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Отзывы</h3>
+                    <p>Положительный отзыв от контрагента добавляет +50 SR к репутации.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Уровни и что открывается</h2>
+                <p>Каждый новый уровень расширяет визуальные возможности и доступ к функциям аккаунта.</p>
+            </div>
+            <div class="levels-grid levels-grid--steps">
+                <article class="level-card"><h3>1. Новичок (0-999)</h3><p>Покупка/продажа, стандартный аватар.</p></article>
+                <article class="level-card"><h3>2. Любитель (1 000-4 999)</h3><p>Своя аватарка (не GIF), +2 активных аукциона.</p></article>
+                <article class="level-card"><h3>3. Знаток (5 000-14 999)</h3><p>Цветная рамка и расширенное описание профиля.</p></article>
+                <article class="level-card"><h3>4. Профи (15 000-49 999)</h3><p>GIF-аватар, фон профиля, доступ к закрытым аукционам.</p></article>
+                <article class="level-card"><h3>5. Эксперт (50 000+)</h3><p>Брендирование аукциона, цветовая схема, логотип лота.</p></article>
+                <article class="level-card"><h3>6. Коллекционер (130 000+)</h3><p>Особая галочка, выделение под ником и выбор шрифта.</p></article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Медийная авторизация</h2>
+                <p>Спец-статус для публичных личностей с проверкой соцсетей и документов через модерацию.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Проверка через соцсети</h3>
+                    <p>Подключение Instagram, YouTube, VK и других платформ с порогом по аудитории.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Проверка документов</h3>
+                    <p>Загрузка фото паспорта и селфи для ручной сверки личности.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Что дает статус</h3>
+                    <p>Бесплатный уровень "Профи", именные аукционы и подтвержденная галочка в профиле.</p>
+                    <p><a class="inline-link" href="media-verify.html">Перейти к заявке на медийный статус</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Кастомизация лота</h2>
+                <p>Гибкая настройка карточки: цвета, паттерны, баннеры, 3D и типографика.</p>
+            </div>
+            <div class="blog-grid">
+                <article class="info-card"><h3>Фон карточки</h3><p>Палитра, HEX или градиент из двух цветов.</p></article>
+                <article class="info-card"><h3>Рамка</h3><p>Толщина, стиль, скругление и свечение.</p></article>
+                <article class="info-card"><h3>Узор PNG</h3><p>До 1 МБ, тайл 200x200, с прозрачностью и автоповтором.</p></article>
+                <article class="info-card"><h3>Баннер</h3><p>PNG/JPG до 1200x400, при меньшем размере фон центрируется.</p></article>
+                <article class="info-card"><h3>Визуал товара</h3><p>До 6 фото и 1 3D модель, выбор обложки лота.</p></article>
+                <article class="info-card"><h3>Шрифты</h3><p>Отдельно для заголовка, описания и цены в разумных ограничениях.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/header.js"></script>
+</body>
+</html>

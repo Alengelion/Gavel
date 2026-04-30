@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gavel - Условия использования</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__glass">
+            <a href="index.html" class="logo">
+                <img src="images/logo0.png" alt="Gavel" class="logo__img">
+                <span class="logo__text">Gavel</span>
+            </a>
+            <div class="search js-auth-only"><input type="text" class="search__input" placeholder="Поиск"></div>
+            <div class="auth">
+                <a href="feed.html" class="auth__link js-auth-only">Лента</a>
+                <a href="login.html" class="auth__link js-guest-only">Вход</a>
+                <a href="registration.html" class="auth__link auth__link--register js-guest-only">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Условия использования (макет)</h2>
+                <p>Данный текст служит демо-версией для страницы условий и может быть заменен юридическим документом.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>1. Аккаунт</h3>
+                    <p>Пользователь несет ответственность за сохранность данных входа и достоверность информации профиля.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>2. Лоты</h3>
+                    <p>Размещая лот, пользователь подтверждает право собственности и корректность описания товара.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>3. Торги и SR</h3>
+                    <p>Платформа может корректировать систему SR и доступные функции кастомизации в рамках обновлений.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script src="js/header.js"></script>
+</body>
+</html>

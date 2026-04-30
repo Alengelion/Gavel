@@ -1,0 +1,29 @@
+/* ✅ ОБНУЛЕНИЕ И ПЕРЕМЕННЫЕ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #610323;
+    --primary-dark: #3d0217;
+    --primary-light: #8a0633;
+    --bg: #0a0104;
+    --text-primary: #ffffff;
+    --text-secondary: #c5c5c5;
+    --font-heading: 'Forum', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+html {
+    background-color: var(--bg);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gavel - Профиль</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- СТИЛИ (ВНИМАНИЕ: пути должны быть именно такими!) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body data-requires-auth="true">
+
+    <!-- ФОН -->
+    <div class="bg-gradient"></div>
+
+    <!-- ХЕДЕР -->
+    <header class="header">
+        <div class="header__glass">
+            <a href="index.html" class="logo">
+                <img src="images/logo0.png" alt="Gavel" class="logo__img">
+                <span class="logo__text">Gavel</span>
+            </a>
+            
+            <div class="search js-auth-only">
+                <input type="text" class="search__input" placeholder="Поиск лотов...">
+            </div>
+            
+            <nav class="nav-links">
+                <a href="feed.html" class="nav-link js-auth-only">Лента</a>
+                <a href="my-auctions.html" class="nav-link js-auth-only">Мои аукционы</a>
+                <a href="favorites.html" class="nav-link js-auth-only">Избранное</a>
+            </nav>
+
+            <div class="user-menu">
+                <span id="header-username" class="username">Загрузка...</span>
+                <button class="settings-btn">⚙️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="profile-container">
+        
+        <!-- ШАПКА ПРОФИЛЯ -->
+        <section class="profile-header">
+            <div class="profile-info">
+                <div class="avatar-wrapper">
+                    <div class="avatar" id="profile-avatar">?</div>
+                    <div class="level-badge" id="level-badge">Новичок</div>
+                </div>
+                
+                <div class="info-content">
+                    <div class="name-row">
+                        <h1 id="profile-name" class="profile-name">Имя пользователя</h1>
+                        <span id="media-badge" class="badge-media" style="display:none;">✓</span>
+                    </div>
+                    <p id="profile-bio" class="profile-bio">Описание профиля...</p>
+                    <div class="meta-info">
+                        <span id="profile-location">📍 Москва</span>
+                        <span id="profile-date">📅 Участник с 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК СТАТИСТИКИ -->
+            <div class="stats-grid" id="stats-grid">
+                <!-- Заполняется JS -->
+            </div>
+        </section>
+
+        <!-- ОСОБЫЕ БЛОКИ (ТОЛЬКО ДЛЯ КОМПАНИЙ) -->
+        <section id="company-extra" class="company-section" style="display:none;">
+            <div class="glass-card company-requisites">
+                <h3>🏢 Реквизиты</h3>
+                <p>ИНН: <span id="comp-inn">...</span></p>
+                <p>ОГРН: 1234567890123</p>
+                <button class="btn-export">📄 Экспорт отчета</button>
+            </div>
+            
+            <div class="glass-card company-conditions">
+                <h3>📦 Условия для покупателей</h3>
+                <div class="conditions-list">
+                    <span>💳 Оплата до 100% предоплаты</span>
+                    <span>🚚 Доставка ТК СДЭК / Деловые Линии</span>
+                    <span>🔄 Возврат в течение 14 дней</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКИ -->
+        <div class="tabs-wrapper">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="auctions">Активные аукционы</button>
+                <button class="tab-btn" data-tab="completed">Завершенные</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы</button>
+            </div>
+        </div>
+
+        <!-- СЕТКА АУКЦИОНОВ -->
+        <div id="tab-auctions" class="tab-content active">
+            <div class="auctions-grid" id="auctions-grid">
+                <!-- Генерируется JS -->
+            </div>
+        </div>
+
+        <!-- ОТЗЫВЫ -->
+        <div id="tab-reviews" class="tab-content">
+            <div class="reviews-list" id="reviews-list">
+                <!-- Генерируется JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/header.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

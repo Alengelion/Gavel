@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gavel - Медийная верификация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-requires-auth="true">
+    <header class="header">
+        <div class="header__glass">
+            <a href="index.html" class="logo">
+                <img src="images/logo0.png" alt="Gavel" class="logo__img">
+                <span class="logo__text">Gavel</span>
+            </a>
+            <div class="search js-auth-only"><input type="text" class="search__input" placeholder="Поиск по профилям"></div>
+            <div class="auth">
+                <a href="feed.html" class="auth__link js-auth-only">Лента</a>
+                <a href="profile.html" class="auth__link js-auth-only">Профиль</a>
+                <a href="login.html" class="auth__link js-guest-only">Вход</a>
+                <a href="registration.html" class="auth__link auth__link--register js-guest-only">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="page-top">
+            <div>
+                <h1>Заявка на медийный статус</h1>
+                <p>Страница-макет для подтверждения личности и получения медийной галочки.</p>
+            </div>
+        </section>
+
+        <form class="create-form">
+            <div class="form-grid">
+                <label class="field">
+                    <span>Ссылка на Instagram / VK / YouTube</span>
+                    <input type="text" placeholder="https://...">
+                </label>
+                <label class="field">
+                    <span>Количество подписчиков</span>
+                    <input type="number" min="0" placeholder="10000">
+                </label>
+                <label class="field">
+                    <span>Имя в документах</span>
+                    <input type="text" placeholder="Иван Иванов">
+                </label>
+                <label class="field">
+                    <span>Контакт для модератора</span>
+                    <input type="text" placeholder="@telegram или email">
+                </label>
+            </div>
+            <label class="field">
+                <span>Комментарий</span>
+                <textarea placeholder="Дополнительная информация для проверки"></textarea>
+            </label>
+            <div class="lot-card__actions">
+                <button type="button" class="btn btn--primary">Отправить заявку</button>
+                <a href="profile.html" class="btn">Вернуться в профиль</a>
+            </div>
+        </form>
+    </main>
+    <script src="js/header.js"></script>
+</body>
+</html>

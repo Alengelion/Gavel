@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gavel - Избранное</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-requires-auth="true">
+    <header class="header">
+        <div class="header__glass">
+            <a href="index.html" class="logo">
+                <img src="images/logo0.png" alt="Gavel" class="logo__img">
+                <span class="logo__text">Gavel</span>
+            </a>
+            <div class="search js-auth-only"><input type="text" class="search__input" placeholder="Поиск по избранному"></div>
+            <div class="auth">
+                <a href="feed.html" class="auth__link js-auth-only">Лента</a>
+                <a href="favorites.html" class="auth__link js-auth-only">Избранное</a>
+                <a href="my-auctions.html" class="auth__link js-auth-only">Мои аукционы</a>
+                <a href="login.html" class="auth__link js-guest-only">Вход</a>
+                <a href="registration.html" class="auth__link auth__link--register js-guest-only">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="page-top">
+            <div>
+                <h1>Избранные лоты</h1>
+                <p>Здесь сохраняются карточки, которым вы поставили лайк в ленте.</p>
+            </div>
+        </section>
+        <section id="favorites-grid" class="lots-grid"></section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/favorites.js"></script>
+</body>
+</html>
